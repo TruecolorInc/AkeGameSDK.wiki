@@ -6,66 +6,75 @@
 #### 1.1、zip包解压目录
 以下使用<SDK_PATH>代表Qianxun_Game_SDK.zip解压后的根目录：
 
-1）JAR包：<SDK_PATH>/libs/qianxun_game_sdk.jar，开发时导入工程中；
+1. JAR包：<SDK_PATH>/libs/qianxun_game_sdk.jar，开发时导入工程中；
+2. SO文件：<SDK_PATH>/libs，开发时导入工程中； 
+3. facebook-sdk目录：facebook-sdk项目，开发时导入工程中；
+4. google-play-services-lib目录：google play services项目，开发时导入工         程中；
 
-2）SO文件：<SDK_PATH>/libs，开发时导入工程中； 
+5. 示例:
 
-3）facebook-sdk目录：facebook-sdk项目，开发时导入工程中；
-
-4）google-play-services-lib目录：google play services项目，开发时导入工         程中；
-5）示例： 
+```
    <SDK_PATH>/Qianxun_Game_SDK_Demo,示例程序代码（Android Studio）
    <SDK_PATH>/Qianxun_Game_SDK_Demo_eclipse,示例程序代码（Eclipse）
-6）用户手册：<SDK_PATH>/Qianxun_Game_SDK_Manual,本文档。
+```
+
+6. 用户手册：<SDK_PATH>/Qianxun_Game_SDK_Manual,本文档。
 
 
 ### 2、运行环境
 可运行于Android2.3（APILevel 8）及以上版本。
 ### 3、接入流程
 #### 3.1、游戏授权
-SDK服务器将针对游戏包名进行鉴权,未经授权的包名将不允许登陆SDK,请CP接入技术在接入初始向 SDK 技术人员确认包名是否已经授权,并向 SDK 技术人员确认服务器充值回调(支付结果通知)是否已配置为正确的回调地址。 
+  SDK服务器将针对游戏包名进行鉴权,未经授权的包名将不允许登陆SDK。
+  
+  请CP接入技术在接入初始向 SDK 技术人员确认包名是否已经授权,并向 SDK 技术人员确认服务器充值回调(支付结果通知)是否已配置为正确的回调地址。 
 #### 3.2、导入sdk资源项目
 #### 3.2.1、SDK包导入及权限配置（Android Studio）
-1) 、将jar复制到项目libs目录中；
-2) 、将so文件复制到src/main/jniLibs目录中；
-3) 、将facebook-sdk复制到项目目录；
-4) 、在setting.gradle中添加facebook项目；
+1. 将jar复制到项目libs目录中；
+2. 将so文件复制到src/main/jniLibs目录中；
+3. 将facebook-sdk复制到项目目录；
+4. 在setting.gradle中添加facebook项目；
 include ':facebook-sdk'
-5) 、在build.gradle中添加引用依赖；  
+5. 在build.gradle中添加引用依赖；  
 ```gradle
 compile project(':facebook-sdk')
 compile'com.google.android.gms:play-services:7.5.0'//appsfly需要依赖此包
 ```
 
 #### 3.2.2、SDK包导入及权限配置（Eclipse）
-`1）`、导入jar包及so文件
-将千寻游戏的jar包及so文件复制到您工程的Libs目录下，并按如下步骤导入：
-a、右键点击你的工程，选择“Properties”；
-b、在工程属性对话框左边选择“Java Build Path”；
-c、在工程属性对话框住窗口选择“Libraries”；
-d、点击“Add JARs”，添加千寻游戏jar包；
-e、如Eclipse提示“The library ‘qianxun_game_sdk.jar’ contains native libraries that will not run on the device. ”，在Eclipse Preferences->Android->Build中取消勾选“Force error when external jars contain native libraries”，如下图：
+##### 1. 导入jar包及so文件
+将千寻游戏的jar包及so文件复制到您工程的Libs目录下，并按如下步骤导入:
+
+1. 右键点击你的工程，选择“Properties”；
+2. 在工程属性对话框左边选择“Java Build Path”；
+3. 在工程属性对话框住窗口选择“Libraries”；
+4. 点击“Add JARs”，添加千寻游戏jar包；
+5. 如Eclipse提示“The library ‘qianxun_game_sdk.jar’ contains native libraries that will not run on the device. ”，在Eclipse Preferences->Android->Build中取消勾选“Force error when external jars contain native libraries”，如下图：
 ![Alt text](./image/1491362444114.png)
 
 
-`2）`、导入facebook-sdk项目
+##### 2. 导入facebook-sdk项目
 按如下步骤将其导入：
-a、右键点击你的工程，然后选择“import”；
-b、在Import对话框中选择“Existing Projects into Workspace”；
-c、在Import 对话框“Browse”选择facebook-sdk项目；
-d、在Projects中选择“FacebookSdk”，并点击“finish”。
 
-`3）`、导入google-paly-services项目
+1. 右键点击你的工程，然后选择“import”；
+2. 在Import对话框中选择“Existing Projects into Workspace”；
+3. 在Import 对话框“Browse”选择facebook-sdk项目；
+4. 在Projects中选择“FacebookSdk”，并点击“finish”。
+
+##### 3. 导入google-paly-services项目
+
 按如下步骤将其导入：
-a、右键点击你的工程，然后选择“import”；
-b、在Import对话框中选择“Existing Projects into Workspace”；
-c、在import对话框“Browse”选择google-play-services_lib项目；
-d、在Projects中选择“FacebookSdk”，并点击“Finish”。
 
-`4）`、增加项目应用依赖
-a、右键点击你的工程，然后选择“Projecties”；
-b、在Properties对话框中选择“Android”；
-c、在Library中选择facebook和google play service项目；
+1. 右键点击你的工程，然后选择“import”；
+2. 在Import对话框中选择“Existing Projects into Workspace”；
+3. 在import对话框“Browse”选择google-play-services_lib项目；
+4. 在Projects中选择“FacebookSdk”，并点击“Finish”。
+
+##### 4. 增加项目应用依赖
+
+1. 右键点击你的工程，然后选择“Projecties”；
+2. 在Properties对话框中选择“Android”；
+3. 在Library中选择facebook和google play service项目；
 ![Alt text](./image/1491362462194.png)
 
 ### 3.3、配置文件
@@ -77,7 +86,9 @@ c、在Library中选择facebook和google play service项目；
 ```
 
 `@string/app_name` 为游戏名称；
+
 #### 3.3.1、在 manifest 中添加permission权限：
+
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -91,15 +102,18 @@ c、在Library中选择facebook和google play service项目；
 ```
 
 #### 3.3.2、添加Activity声明： 
-```xml
+
+```
 <activity
     android:name="com.qianxun.game.sdk.QianxunActivity"
     android:configChanges="orientation|screenSize|keyboard|keyboardHidden "
     android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 ```
 #### 3.3.3、添加授权验证声明：
+
 APPKEY 、APPPAYKEY、APPPAYSECRET需要向千寻运营人员获取：
-```xml
+
+```
 <meta-data android:name="qianxun.support.appkey" android:value="APPKEY" />
 <meta-data
      android:name="qianxun.support.paykey"
@@ -110,9 +124,12 @@ APPKEY 、APPPAYKEY、APPPAYSECRET需要向千寻运营人员获取：
      android:value="$secretPayKey"/>
         
 ```
-#### 3.3.4、添加数据统计声明(二选一)：
-`1）`千寻数据统计：
-```xml
+
+#### 3.3.4、添加数据统计声明(二选一)
+
+##### 1. 千寻数据统计
+
+```
 <receiver
  android:name="com.qianxun.game.sdk.MultipleInstallBroadcastReceiver"
     android:exported="true">
@@ -121,9 +138,11 @@ APPKEY 、APPPAYKEY、APPPAYSECRET需要向千寻运营人员获取：
     </intent-filter>
 </receiver>
 ```
-`2)`AppsFlayer数据统计：
-a)添加第三方统计AppsFlyer，在此需要声明并开启AppsFlyer开关: 
-```xml
+##### 2. AppsFlayer数据统计
+
+1.添加第三方统计AppsFlyer，在此需要声明并开启AppsFlyer开关: 
+
+```
 <meta-data
     android:name="qianxun.support.appsflyer"
     android:value="true" />
@@ -136,35 +155,41 @@ a)添加第三方统计AppsFlyer，在此需要声明并开启AppsFlyer开关:
     </intent-filter>
 </receiver>
 ```
+
 `当声明该receiver时，确保该recevier是所有recevier中的首位。`
 
-b)以及添加appsflyer key:
-```xml
+
+2.以及添加appsflyer key:
+
+```
 <meta-data
     android:name="com.appsflyer.key"
     android:value="key" />
 ```
-c)声明gms移动服务，如下：
-```xml
+
+3.声明gms移动服务，如下：
+
+```
 <meta-data
     android:name="com.google.android.gms.version"
     android:value="@integer/google_play_services_version" />
 ```
 #### 3.3.5、添加Facebook声明：
-a)添加facebook 登录按钮显示开关，如下：
+1. 添加facebook 登录按钮显示开关，如下：
 ```xml
 <meta-data
     android:name="qianxun.support.facebook"
     android:value="true" />
 ```
 在声明的meta-data中设置value为false，则Facebook 登录按钮不显示在登录页面，否则即显示。
-b)在string.xml 中配置facebook app id，如下：
+
+2. 在string.xml 中配置facebook app id，如下：
 ```xml
 <meta-data
     android:name="com.facebook.sdk.ApplicationId"
     android:value="@string/facebook_app_id" />
 ```
-c)添加 FacebookActivity，如下：
+3. 添加 FacebookActivity，如下：
 ```xml
 <activity
     android:name="com.facebook.FacebookActivity"
@@ -174,7 +199,7 @@ c)添加 FacebookActivity，如下：
           Theme.Translucent.NoTitleBar" 
 />
 ```
-d)生成facebook release key hash值：
+4. 生成facebook release key hash值：
 生成方式：
 `keytool -exportcert -alias YOUR_RELEASE_KEY_ALIAS -keystore YOUR_RELEASE_KEY_PATH | openssl sha1 -binary | openssl base64`
 请将key hash 提供给sdk运营人员。
@@ -183,6 +208,7 @@ d)生成facebook release key hash值：
 ### 3.5、代码混淆
 如果您需要使用proguard混淆代码，需确保不要混淆SDK的代码。
 请在proguard.cfg文件（或其他混淆文件）尾部添加如下配置：
+
 ```java
 -dontwarn com.qianxun.**
 -keep class com.qianxun.** {*;}
@@ -202,6 +228,7 @@ d)生成facebook release key hash值：
 -dontwarn com.appsflyer.**
 -keep class com.appsflyer.** {*;}
 ```
+
 ## 4、接口调用详细介绍
 ### 4.1、登录接口（必选）
 #### 4.1.1、登录流程介绍
@@ -210,7 +237,8 @@ d)生成facebook release key hash值：
 ##### 4.1.2.1、登录接口
 功能说明: 
 此接口必须是SDK首个被调用的接口,调用该接口SDK将自动完成初始化工作，然后展现登录界面，让用户登录。登录成功后，SDK 将通过回调的形式将登录数据userId , timestamp , sign 传给 CP 方客户端应用 (游戏客户端)。 
-接口形式：
+接口形式:
+
 ```java
 public void login(Activity activity, OnLoginListener listener)
 ```
@@ -218,7 +246,8 @@ public void login(Activity activity, OnLoginListener listener)
 - activity：Activity实例。
 - listener：“登录”回调。
 
-接口示例：
+接口示例:
+
 ```java
 	/*需要在调用类之前做引用 
 import com.qianxun.game.sdk.＊; */
@@ -239,14 +268,17 @@ QianxunUtils.login(DemoActivity.this, new OnLoginListener() {
 ● sign：验证签名。字符串
 验证签名的计算方式为：
 `sha1(userInfo.gameId + timestamp + secret_key)`，其中secret_key为我们提供的密钥。
+
 ### 4.2、查询商品接口（可选）
 #### 4.2.1、查询接口介绍
 功能说明：
 该接口返回该游戏的商品列表及商品详情。
-接口形式：
+接口形式:
+
 ```java
 public void query(Activity activity, OnQueryListener listener)
 ```
+
 - activity：Activity实例； 
 - listener：“查询”回调；
 接口示例：
@@ -266,6 +298,7 @@ QianxunUtils.query(DemoActivity.this, new OnQueryListener() {
 ```
 
 “查询”接口回调的实体（PayItem）:
+
 ```java
 public class PayItem {
     public int item_id;
@@ -273,6 +306,7 @@ public String name;
     public String price; 
 }
 ```
+
 - item_id: 商品id；
 - name：商品名称；
 - price:商品单价； 
@@ -288,13 +322,15 @@ public String name;
 ```java
 public void pay(Activity activity, int itemId, String callBack, String extra, OnPayListener listener)
 ```
+
 -	activity：Activity实例； 
 -	itemId：商品id；
 -	callBack: 
 -	extra：自定义信息；
 -	listener：“支付”回调。
 
-接口示例：
+接口示例:
+
 ```java
 QianxunUtils.pay(DemoActivity.this, itemId,"callBack", "extra_data", new OnPayListener() {
     @Override
@@ -317,10 +353,10 @@ Override
 功能说明：
 游戏调用千寻修改密码接口，弹出修改密码界面，用户在修改密码页面修改当前帐号密码。
 接口形式：
-```java
+
+```
 public void modifyPassWord(Activity activity, OnModifyPasswordListener listener) 
-｡	activity：Activity实例； 
-｡	listener：“修改密码”回调。
+
 接口示例:
 QianxunUtils.modifyPassWord(DemoActivity.this, new OnModifyPasswordListener() {
     @Override
@@ -334,25 +370,33 @@ QianxunUtils.modifyPassWord(DemoActivity.this, new OnModifyPasswordListener() {
     }
 });
 ```
+
+- activity：Activity实例； 
+- listener：“修改密码”回调。
+
 ### 4.5、登出接口（可选）
 #### 4.5.1、登出接口介绍
 功能说明：
 该接口不会调出任何的UI界面，只是清理当前用户登录的数据。
-接口形式：
+接口形式:
+
 ```java
 public void logout(Activity activity, OnLogoutListener listener) 
 ```
-｡	activity：Activity实例； 
-｡	listener：登出回调。
+
+- activity：Activity实例； 
+- listener：登出回调。
 
 接口示例:
-```java
+
+```
 QianxunUtils.logout(DemoActivity.this,new OnLogoutListener() {
     @Override
     public void onLogoutSuccess() {
 	/*cp需要在玩家退出游戏时立即调用该接口，从而告知SDK清理用户数据*/
 }
 });
+
 ```
 ### 4.6、添加数据统计（必选）
 在主Activity中重载OnCreate、OnStart、OnStop、OnResume、OnPause、OnDestory方法并调用对应的统计接口。
