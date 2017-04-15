@@ -263,6 +263,11 @@ QianxunUtils.login(DemoActivity.this, new OnLoginListener() {
     }
 });
 ```
+<span style="color:red">注意</span>
+
+- userInfo.gameId 老游戏更新SDK请使用 gameId作为用户唯一标识
+- userInfo.qianXunId 新接入游戏使用 qianXunId
+
 当用户输入的账号密码在SDK服务器验证成功后，由CP客户端返回给CP服务器进行加密验证，请在所发起的请求中带上以下数据字段：
 ● timestamp：登录接口时间戳；长整形
 ● sign：验证签名。字符串
@@ -320,19 +325,19 @@ public String name;
 
 接口形式：
 ```java
-public void pay(Activity activity, int itemId, String callBack, String extra, OnPayListener listener)
+public void pay(Activity activity, int itemId, String extra, String callBack, OnPayListener listener)
 ```
 
 -	activity：Activity实例； 
 -	itemId：商品id；
--	callBack: 
 -	extra：自定义信息；
--	listener：“支付”回调。
+-	callBack: “支付”回调。
+-	listener：
 
 接口示例:
 
 ```java
-QianxunUtils.pay(DemoActivity.this, itemId,"callBack", "extra_data", new OnPayListener() {
+QianxunUtils.pay(DemoActivity.this, itemId, "extra_data", "callBack",new OnPayListener() {
     @Override
     public void onPaySuccess(int itemId,String extraData) {
 /* 支付成功执行相应的操作 */
