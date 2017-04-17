@@ -119,6 +119,7 @@ repositories {
             android:theme="@android:style/Theme"/>
 ```
  
+ <span style = "color:red">只接入悬浮窗广告的话 做完1，2步配置即可</span>
 
 ### 3.初始化SDK
 
