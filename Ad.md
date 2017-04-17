@@ -57,9 +57,7 @@ repositories {
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden"
             android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
 
-        <activity android:name="com.qianxun.game.sdk.account.QxAuthorizeActivity"
-        android:screenOrientation="portrait"/>
-
+ 
         <!--开屏-->
         <activity
             android:name="com.qianxun.game.sdk.QxSplashActivity"
@@ -69,13 +67,7 @@ repositories {
             android:name="com.google.android.gms.ads.AdActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
 
-		<!--${applicationId} Eclipse 换成包名-->
-        <provider
-            android:name="com.qianxun.game.sdk.account.QxAccountProvider"
-            android:authorities="${applicationId}.qxaccountcontentprovider"
-            android:exported="true"
-            android:grantUriPermissions="true"/>
-   
+		
         <!--Vungle-->
         <activity
             android:name="com.vungle.publisher.VideoFullScreenAdActivity"
