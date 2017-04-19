@@ -7,7 +7,7 @@
 1. 导入qianxun_game_sdk.jar
 
 
-####  mobvista
+####  Mobvista
 
 1.Eclipse 导入ad-mobvista_lib,按如下步骤将其导入:
 
