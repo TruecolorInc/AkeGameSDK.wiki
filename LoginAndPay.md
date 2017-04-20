@@ -13,12 +13,7 @@
 
 5. 示例:
 
-```
-   <SDK_PATH>/Qianxun_Game_SDK_Demo,示例程序代码（Android Studio）
-   <SDK_PATH>/Qianxun_Game_SDK_Demo_eclipse,示例程序代码（Eclipse）
-```
-
-6. 用户手册：<SDK_PATH>/Qianxun_Game_SDK_Manual,本文档。
+[https://github.com/TruecolorInc/QxGameSDK](https://github.com/TruecolorInc/QxGameSDK)
 
 
 ### 2、运行环境
@@ -108,6 +103,18 @@ compile'com.google.android.gms:play-services:7.5.0'//appsfly需要依赖此包
     android:name="com.qianxun.game.sdk.QianxunActivity"
     android:configChanges="orientation|screenSize|keyboard|keyboardHidden "
     android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    
+<activity android:name="com.qianxun.game.sdk.account.QxAuthorizeActivity"
+            android:screenOrientation="portrait"/>
+
+<!--${applicationId} Eclipse 换成包名-->
+<provider
+android:name="com.qianxun.game.sdk.account.QxAccountProvider"
+            android:authorities="${applicationId}.qxaccountcontentprovider"
+            android:exported="true"
+            android:grantUriPermissions="true"/>
+
+            
 ```
 #### 3.3.3、添加授权验证声明：
 
