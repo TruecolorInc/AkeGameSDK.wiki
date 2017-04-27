@@ -471,8 +471,9 @@ QianxunUtils.dismissFloatWindow(this);
 - 超过1小时的订单，若未收到正确响应会每隔1小时通知一次
 - 超过1天的订单，若未收到正确响应会每隔1天通知一次
 ####  请求方式：POST
+
 | 参数 |	类型	|属性	|说明|
-| :-------- | --------:| :--: |
+| :-------- | :--------:| :--: |:---|
 | app_key	|String	|必填|	支付授权码|
 | order_number|	String	|必填	|订单号|
 | user_id	|int	|必填|	用户千寻号|
@@ -480,6 +481,7 @@ QianxunUtils.dismissFloatWindow(this);
 | currency	|String	|必填	|货币单位|
 | extra_data	|String	|必填	|用户自定义信息|
 | signature|	String|	必填|	签证验证,加密处理方式|
+
 Response
 
 ```JSON:
