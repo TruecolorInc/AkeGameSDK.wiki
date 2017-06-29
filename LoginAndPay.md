@@ -473,7 +473,6 @@ QianxunUtils.dismissFloatWindow(this);
 ####  请求方式：POST
 
 | 参数 |	类型	|属性	|说明|
-| :-------- | --------:| :--: |
 | app_key	|String	|必填|	支付授权码|
 | access_token	|String	|必填|	用户登录访问码|
 | product_name|	String	|必填|商品名称|
