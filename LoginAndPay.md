@@ -473,14 +473,17 @@ QianxunUtils.dismissFloatWindow(this);
 ####  请求方式：POST
 
 | 参数 |	类型	|属性	|说明|
-| :-------- | :--------:| :--: |:---|
+| :-------- | --------:| :--: |
 | app_key	|String	|必填|	支付授权码|
-| order_number|	String	|必填	|订单号|
-| user_id	|int	|必填|	用户千寻号|
-| amount	|String|	必填	|金额|
-| currency	|String	|必填	|货币单位|
-| extra_data	|String	|必填	|用户自定义信息|
-| signature|	String|	必填|	签证验证,加密处理方式|
+| access_token	|String	|必填|	用户登录访问码|
+| product_name|	String	|必填|商品名称|
+| currency_code	|String	|必填|货币单位（TWD、USD、HKD）|
+| amount	|Float|必填|支付金额|
+| callback_url	|String|必填|服务器通知地址|
+| signature|	String |必填|	签证验证,加密处理方式|
+| return_url	|String	|选填|	支付完成网页跳转地址|
+| recharge_type	|int	|选填|储值千寻自有货币|
+| extra_data	|String |选填	|自定义信息|
 
 Response
 
