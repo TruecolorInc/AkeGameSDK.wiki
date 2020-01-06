@@ -4,73 +4,23 @@
 
 本文档面向的读者是安卓游戏的 CP 接入技术,包括客户端和服务器端工程师。
 #### 1.1、zip包解压目录
-以下使用<SDK_PATH>代表Qianxun_Game_SDK.zip解压后的根目录：
-
-1. JAR包：<SDK_PATH>/libs/qianxun_game_sdk.jar，开发时导入工程中；
-2. SO文件：<SDK_PATH>/libs，开发时导入工程中； 
-3. facebook-sdk目录：facebook-sdk项目，开发时导入工程中；
-4. google-play-services-lib目录：google play services项目，开发时导入工         程中；
-
-5. 示例:
-
-[https://github.com/TruecolorInc/QxGameSDK](https://github.com/TruecolorInc/QxGameSDK)
-
+1.  sdk-release.aar
 
 ### 2、运行环境
-可运行于Android2.3（APILevel 8）及以上版本。
+
+可运行于Android4.1（APILevel 16）及以上版本。
 ### 3、接入流程
 #### 3.1、游戏授权
   SDK服务器将针对游戏包名进行鉴权,未经授权的包名将不允许登陆SDK。
-  
+
   请CP接入技术在接入初始向 SDK 技术人员确认包名是否已经授权,并向 SDK 技术人员确认服务器充值回调(支付结果通知)是否已配置为正确的回调地址。 
 #### 3.2、导入sdk资源项目
-#### 3.2.1、SDK包导入及权限配置（Android Studio）
-1. 将jar复制到项目libs目录中；
-2. 将so文件复制到src/main/jniLibs目录中；
-3. 将facebook-sdk复制到项目目录；
-4. 在setting.gradle中添加facebook项目；
-include ':facebook-sdk'
-5. 在build.gradle中添加引用依赖；  
+#### 3.2.1、SDK包导入及权限配置（Android Studio）	
+
 ```gradle
-compile project(':facebook-sdk')
-compile'com.google.android.gms:play-services:7.5.0'//appsfly需要依赖此包
+implementation files('libs/sdk-release.aar')
+implementation 'com.facebook.android:facebook-login:[5,6)'
 ```
-
-#### 3.2.2、SDK包导入及权限配置（Eclipse）
-##### 1. 导入jar包及so文件
-将千寻游戏的jar包及so文件复制到您工程的Libs目录下，并按如下步骤导入:
-
-1. 右键点击你的工程，选择“Properties”；
-2. 在工程属性对话框左边选择“Java Build Path”；
-3. 在工程属性对话框住窗口选择“Libraries”；
-4. 点击“Add JARs”，添加千寻游戏jar包；
-5. 如Eclipse提示“The library ‘qianxun_game_sdk.jar’ contains native libraries that will not run on the device. ”，在Eclipse Preferences->Android->Build中取消勾选“Force error when external jars contain native libraries”，如下图：
-![Alt text](./image/1491362444114.png)
-
-
-##### 2. 导入facebook-sdk项目
-按如下步骤将其导入：
-
-1. 右键点击你的工程，然后选择“import”；
-2. 在Import对话框中选择“Existing Projects into Workspace”；
-3. 在Import 对话框“Browse”选择facebook-sdk项目；
-4. 在Projects中选择“FacebookSdk”，并点击“finish”。
-
-##### 3. 导入google-paly-services项目
-
-按如下步骤将其导入：
-
-1. 右键点击你的工程，然后选择“import”；
-2. 在Import对话框中选择“Existing Projects into Workspace”；
-3. 在import对话框“Browse”选择google-play-services_lib项目；
-4. 在Projects中选择“FacebookSdk”，并点击“Finish”。
-
-##### 4. 增加项目应用依赖
-
-1. 右键点击你的工程，然后选择“Projecties”；
-2. 在Properties对话框中选择“Android”；
-3. 在Library中选择facebook和google play service项目；
-![Alt text](./image/1491362462194.png)
 
 ### 3.3、配置文件
 
@@ -144,42 +94,6 @@ APPKEY 、APPPAYKEY、APPPAYSECRET需要向千寻运营人员获取：
         <action android:name="com.android.vending.INSTALL_REFERRER" />
     </intent-filter>
 </receiver>
-```
-##### 2. AppsFlayer数据统计
-
-1.添加第三方统计AppsFlyer，在此需要声明并开启AppsFlyer开关: 
-
-```
-<meta-data
-    android:name="qianxun.support.appsflyer"
-    android:value="true" />
-
-<receiver
-    android:name="com.appsflyer.MultipleInstallBroadcastReceiver"
-    android:exported="true">
-    <intent-filter>
-        <action android:name="com.android.vending.INSTALL_REFERRER" />
-    </intent-filter>
-</receiver>
-```
-
-`当声明该receiver时，确保该recevier是所有recevier中的首位。`
-
-
-2.以及添加appsflyer key:
-
-```
-<meta-data
-    android:name="com.appsflyer.key"
-    android:value="key" />
-```
-
-3.声明gms移动服务，如下：
-
-```
-<meta-data
-    android:name="com.google.android.gms.version"
-    android:value="@integer/google_play_services_version" />
 ```
 #### 3.3.5、添加Facebook声明：
 1. 添加facebook 登录按钮显示开关，如下：
@@ -448,22 +362,7 @@ QianxunUtils.share(DemoActivity.this,new FacebookCallback<Sharer.Result>() {
 });
 ```
 
-## 5、悬浮窗
-该接口请在登录成功后调用，退出游戏时请调用关闭悬浮窗接口；
-##### a)	请先在AndroidManifest中注册下面代码：
-```xml
-<service android:name="com.qianxun.game.sdk.service.FloatWindowService" />
-```
-##### b)	打开悬浮窗
-接口形式：
-```java
-QianxunUtils.showFloatWindow(this);
-```
-##### c) 关闭悬浮窗
-接口形式：
-```java
-QianxunUtils.dismissFloatWindow(this);
-```
+## 5、悬浮窗(已废弃)
 ## 6、支付服务端对接
 #### 6.1、服务器通知
 支付成功的订单，服务器会通知支付接口中的callback_url地址 ，以便厂家进行发货处理
