@@ -68,18 +68,10 @@ android:name="com.qianxun.game.sdk.account.QxAccountProvider"
 ```
 #### 3.3.3、添加授权验证声明：
 
-APPKEY 、APPPAYKEY、APPPAYSECRET需要向千寻运营人员获取：
+APPKEY 、secret_key需要向千寻运营人员获取：
 
 ```
-<meta-data android:name="qianxun.support.appkey" android:value="APPKEY" />
-<meta-data
-     android:name="qianxun.support.paykey"
-     android:value="$paykey"/>
-
-<meta-data
-     android:name="qianxun.support.secretPayKey"
-     android:value="$secretPayKey"/>
-        
+<meta-data android:name="qianxun.support.appkey" android:value="APPKEY" />        
 ```
 
 #### 3.3.4、添加数据统计声明
