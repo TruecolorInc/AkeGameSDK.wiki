@@ -103,8 +103,14 @@ APPKEY 、secret_key需要向千寻运营人员获取：
 在声明的meta-data中设置value为false，则Facebook 登录按钮不显示在登录页面，否则即显示。
 
 2. https://developers.facebook.com/docs/facebook-login/android?locale=zh_CN 参考**4.编辑您的资源和清单**
-
-3. 生成facebook release key hash值：
+3. 添加fb share Provider
+https://developers.facebook.com/docs/sharing/android
+```
+<provider android:authorities="com.facebook.app.FacebookContentProvider{APP_ID}"
+          android:name="com.facebook.FacebookContentProvider"
+          android:exported="true"/>
+```
+4. 生成facebook release key hash值：
    生成方式：
    `keytool -exportcert -alias YOUR_RELEASE_KEY_ALIAS -keystore YOUR_RELEASE_KEY_PATH | openssl sha1 -binary | openssl base64`
    请将key hash 提供给sdk运营人员。
@@ -328,23 +334,25 @@ protected void onStart() {
 ……
 ```
 ### 4.7、Facebook分享接口（可选）
-接口形式：
-```java
-QianxunUtils.share(Activity.this,new FacebookCallback<Sharer.Result>();
-```
 接口示例：
 ```java
-QianxunUtils.share(DemoActivity.this,new FacebookCallback<Sharer.Result>() {
-    @Override
-    public void onSuccess(Sharer.Result result) {
-    }
-    @Override
-    public void onCancel() {
-    }
-    @Override
-    public void onError(FacebookException error) {
-    }
-});
+ QianxunUtils.share(DemoActivity.this, "", "", "https://play.google.com/store/apps/details?id=com.qianxun.game.sdk.demo",
+                "", new FacebookCallback<Sharer.Result>() {
+                    @Override
+                    public void onSuccess(Sharer.Result result) {
+                        Toast.makeText(DemoActivity.this, "share success", Toast.LENGTH_SHORT).show();
+                    }
+
+                    @Override
+                    public void onCancel() {
+                        Toast.makeText(DemoActivity.this, "share onCancel", Toast.LENGTH_SHORT).show();
+                    }
+
+                    @Override
+                    public void onError(FacebookException error) {
+                        Toast.makeText(DemoActivity.this, "share onError," + error.toString(), Toast.LENGTH_SHORT).show();
+                    }
+                });
 ```
 
 ## 5、悬浮窗(已废弃)
