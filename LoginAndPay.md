@@ -3,9 +3,6 @@
 千寻游戏SDK（Android）是千寻官方推出的游戏SDK在Android平台上的版本（以下简称SDK）。本文档用于指导合作方快速接入Android千寻SDK，本SDK为安卓游戏提供登录、注册、支付等功能。
 
 本文档面向的读者是安卓游戏的 CP 接入技术,包括客户端和服务器端工程师。
-#### 1.1、下载最新的sdk-release.aar
-1.  sdk-release.aar
-
 ### 2、运行环境
 
 可运行于Android4.1（APILevel 16）及以上版本。
@@ -18,7 +15,16 @@
 #### 3.2.1、SDK包导入及权限配置（Android Studio）	
 
 ```gradle
-implementation files('libs/sdk-release.aar')
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven { url "http://maven.1kxun.com" }
+    }
+}
+```
+```gradle
+implementation 'com.qianxun.game.sdk:sdk:1.0.0' 
 implementation 'com.facebook.android:facebook-login:[5,6)'
 ```
 
