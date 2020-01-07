@@ -3,7 +3,7 @@
 千寻游戏SDK（Android）是千寻官方推出的游戏SDK在Android平台上的版本（以下简称SDK）。本文档用于指导合作方快速接入Android千寻SDK，本SDK为安卓游戏提供登录、注册、支付等功能。
 
 本文档面向的读者是安卓游戏的 CP 接入技术,包括客户端和服务器端工程师。
-#### 1.1、zip包解压目录
+#### 1.1、下载最新的sdk-release.aar
 1.  sdk-release.aar
 
 ### 2、运行环境
@@ -96,26 +96,13 @@ APPKEY 、secret_key需要向千寻运营人员获取：
 ```
 在声明的meta-data中设置value为false，则Facebook 登录按钮不显示在登录页面，否则即显示。
 
-2. 在string.xml 中配置facebook app id，如下：
-```xml
-<meta-data
-    android:name="com.facebook.sdk.ApplicationId"
-    android:value="@string/facebook_app_id" />
-```
-3. 添加 FacebookActivity，如下：
-```xml
-<activity
-    android:name="com.facebook.FacebookActivity"
-    android:configChanges="keyboard|keyboardHidden|
-          screenLayout|screenSize|orientation"
-    android:theme="@android:style/
-          Theme.Translucent.NoTitleBar" 
-/>
-```
-4. 生成facebook release key hash值：
-生成方式：
-`keytool -exportcert -alias YOUR_RELEASE_KEY_ALIAS -keystore YOUR_RELEASE_KEY_PATH | openssl sha1 -binary | openssl base64`
-请将key hash 提供给sdk运营人员。
+2. https://developers.facebook.com/docs/facebook-login/android?locale=zh_CN 参考**4.编辑您的资源和清单**
+
+3. 生成facebook release key hash值：
+   生成方式：
+   `keytool -exportcert -alias YOUR_RELEASE_KEY_ALIAS -keystore YOUR_RELEASE_KEY_PATH | openssl sha1 -binary | openssl base64`
+   请将key hash 提供给sdk运营人员。
+
 ### 3.4、接口调用
 详情请看 4、接口调用详细介绍
 ### 3.5、代码混淆
