@@ -61,7 +61,7 @@ implementation 'com.facebook.android:facebook-login:[5,6)'
 <provider
 android:name="com.qianxun.game.sdk.account.QxAccountProvider"
             android:authorities="${applicationId}.qxaccountcontentprovider"
-            android:exported="true"
+            android:exported="false"
             android:grantUriPermissions="true"/>
 
             
