@@ -1,5 +1,7 @@
-Welcome to the QxGameSDKSamples wiki!
+Welcome to the AkeGameSDKSamples wiki!
 
-[登录与支付](https://github.com/xuxu5112/QxGameSDKSamples/wiki/LoginAndPay)
+[对接文档]()
+
+[版本说明]()
 
 
